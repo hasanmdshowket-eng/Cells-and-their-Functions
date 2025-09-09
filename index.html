@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMBP 1.4 (Grade 9) Health ED Unit 2: Cells</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Roboto Slab', serif; /* A good, readable serif font similar to Times New Roman */
+            background-color: #0a0a2a;
+            color: #f0f0f0;
+            overflow: hidden;
+        }
+
+        .main-container {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+        
+        .slide {
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .menu-button {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .menu-button:hover {
+            transform: translateY(-5px) rotateX(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            background-color: rgba(79, 70, 229, 0.8);
+            transform: scale(1.02);
+        }
+        .quiz-option.selected {
+            background-color: #4f46e5;
+            border-color: #a5b4fc;
+        }
+        .quiz-option.correct {
+            background-color: #16a34a;
+        }
+        .quiz-option.incorrect {
+            background-color: #dc2626;
+        }
+
+        /* Custom scrollbar for content areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(79, 70, 229, 0.8);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+
+        /* Animation for drag and drop */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .drop-zone.active {
+            animation: pulse 1.5s infinite;
+            border-style: dashed;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container" class="main-container">
+
+        <!-- Home Page -->
+        <div id="home-page" class="glass-panel w-full max-w-4xl p-8 text-center">
+            <h1 class="text-4xl font-bold text-indigo-300 mb-2">SMBP 1.4 (Grade 9) Health ED</h1>
+            <h2 class="text-5xl font-bold mb-4">Unit 2: Cells</h2>
+            <p class="text-xl text-gray-300 mb-2">Teacher: MD Showket Hasan</p>
+            <p class="text-lg text-gray-400 mb-8">Final Exam Lesson, Term 1, 2025</p>
+
+            <div class="bg-white/10 p-6 rounded-lg mb-8 max-w-lg mx-auto">
+                <h3 class="text-2xl font-bold mb-4">Student Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                    <div>
+                        <label for="studentName" class="block mb-1 text-sm font-medium">Student Name</label>
+                        <input type="text" id="studentName" class="w-full bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="studentNumber" class="block mb-1 text-sm font-medium">Student Number</label>
+                        <input type="text" id="studentNumber" class="w-full bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="studentGrade" class="block mb-1 text-sm font-medium">Grade</label>
+                        <input type="text" id="studentGrade" class="w-full bg-gray-900/50 border border-gray-600 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <button onclick="showSection('presentation-section')" class="menu-button bg-indigo-600 p-4 rounded-lg text-lg font-bold">1. Presentation</button>
+                <button onclick="showSection('quiz-section')" class="menu-button bg-purple-600 p-4 rounded-lg text-lg font-bold">2. Pop Quiz</button>
+                <button onclick="showSection('open-ended-section')" class="menu-button bg-teal-600 p-4 rounded-lg text-lg font-bold">3. Short Questions</button>
+                <button onclick="showSection('simulation-section')" class="menu-button bg-sky-600 p-4 rounded-lg text-lg font-bold">4. Hands-on Activity</button>
+                <button onclick="downloadReport()" class="menu-button bg-rose-600 p-4 rounded-lg text-lg font-bold">5. Download Report</button>
+            </div>
+        </div>
+
+        <!-- Presentation Section -->
+        <div id="presentation-section" class="hidden w-full h-full">
+            <div class="glass-panel w-full h-full p-6 md:p-8 flex flex-col relative">
+                <h2 class="text-3xl font-bold text-indigo-300 mb-4 text-center">Presentation: The World of Cells</h2>
+                <div id="slide-container" class="flex-grow relative overflow-hidden">
+                    <!-- Slides will be injected here by JavaScript -->
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                    <button onclick="changeSlide(-1)" class="bg-indigo-600 hover:bg-indigo-700 px-6 py-2 rounded-lg font-bold">Previous</button>
+                    <div id="slide-counter" class="text-lg font-semibold"></div>
+                    <button onclick="changeSlide(1)" class="bg-indigo-600 hover:bg-indigo-700 px-6 py-2 rounded-lg font-bold">Next</button>
+                </div>
+                 <button onclick="showSection('home-page')" class="absolute top-4 right-4 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full text-sm">Home</button>
+            </div>
+        </div>
+
+        <!-- Pop Quiz Section -->
+        <div id="quiz-section" class="hidden w-full h-full">
+            <div class="glass-panel w-full h-full p-6 md:p-8 flex flex-col relative">
+                <h2 class="text-3xl font-bold text-purple-300 mb-4 text-center">Pop Quiz</h2>
+                <div id="quiz-container" class="flex-grow overflow-y-auto custom-scrollbar pr-4">
+                    <!-- Quiz questions will be injected here -->
+                </div>
+                <div class="flex justify-center items-center mt-4 gap-4">
+                    <button onclick="submitQuiz()" class="bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-lg text-lg font-bold">Submit Answers</button>
+                </div>
+                <div id="quiz-result" class="text-center text-2xl font-bold mt-4"></div>
+                 <button onclick="showSection('home-page')" class="absolute top-4 right-4 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full text-sm">Home</button>
+            </div>
+        </div>
+        
+        <!-- Open-Ended Questions Section -->
+        <div id="open-ended-section" class="hidden w-full h-full">
+            <div class="glass-panel w-full h-full p-6 md:p-8 flex flex-col relative">
+                <h2 class="text-3xl font-bold text-teal-300 mb-4 text-center">Open-Ended Short Questions</h2>
+                <div id="open-ended-container" class="flex-grow overflow-y-auto custom-scrollbar pr-4 space-y-6">
+                    <!-- Open-ended questions will be injected here -->
+                </div>
+                 <button onclick="showSection('home-page')" class="absolute top-4 right-4 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full text-sm">Home</button>
+            </div>
+        </div>
+
+        <!-- Simulation Section -->
+        <div id="simulation-section" class="hidden w-full h-full">
+            <div class="glass-panel w-full h-full p-6 md:p-8 flex flex-col relative">
+                <h2 class="text-3xl font-bold text-sky-300 mb-4 text-center">Hands-on Activity: Build a Cell!</h2>
+                <div class="flex-grow grid grid-cols-1 md:grid-cols-3 gap-4 overflow-hidden">
+                    <!-- Organelle Parts Bin -->
+                    <div id="organelle-bin" class="bg-black/20 rounded-lg p-4 overflow-y-auto custom-scrollbar">
+                        <h3 class="text-xl font-bold mb-2 text-center">Drag Organelles</h3>
+                        <!-- Organelles will be injected here -->
+                    </div>
+                    <!-- Drop Zone -->
+                    <div class="md:col-span-2 bg-black/20 rounded-lg p-4 flex items-center justify-center relative" id="drop-area">
+                        <div id="animal-cell-drop-zone" class="drop-zone relative w-full h-64 md:h-full max-w-md" style="border: 2px solid #4f46e5; border-radius: 50% 40% / 40% 50%;">
+                             <p class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-400 text-2xl font-bold">Animal Cell</p>
+                        </div>
+                    </div>
+                </div>
+                <p id="simulation-feedback" class="text-center mt-2 h-6 font-semibold"></p>
+                 <button onclick="showSection('home-page')" class="absolute top-4 right-4 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full text-sm">Home</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA ---
+        // This section holds all the content for the lesson
+        const slidesData = [
+            // Slide content will be generated here
+        ];
+
+        const quizData = [
+            // Quiz questions will be generated here
+        ];
+        
+        const openEndedData = [
+            // Open-ended questions will be generated here
+        ];
+
+        const organellesData = [
+            { id: 'nucleus', name: 'Nucleus', color: '#8b5cf6', shape: 'circle' },
+            { id: 'mitochondrion', name: 'Mitochondrion', color: '#ef4444', shape: 'oval' },
+            { id: 'ribosomes', name: 'Ribosomes', color: '#facc15', shape: 'dots' },
+            { id: 'golgi', name: 'Golgi Body', color: '#22c55e', shape: 'stack' },
+            { id: 'er', name: 'Endoplasmic Reticulum', color: '#3b82f6', shape: 'maze' },
+            { id: 'lysosome', name: 'Lysosome', color: '#f97316', shape: 'small-circle' },
+            { id: 'membrane', name: 'Cell Membrane', color: '#ec4899', shape: 'ring' },
+        ];
+
+
+        // --- STATE MANAGEMENT ---
+        let currentSlide = 0;
+        let userQuizAnswers = {};
+        let userOpenEndedAnswers = {};
+        let activeSection = 'home-page';
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            populateSlides();
+            populateQuiz();
+            populateOpenEnded();
+            populateOrganelles();
+            setupDragAndDrop();
+            showSlide(currentSlide);
+        });
+
+        // --- UI NAVIGATION ---
+        function showSection(sectionId) {
+            document.getElementById(activeSection).classList.add('hidden');
+            document.getElementById(sectionId).classList.remove('hidden');
+            activeSection = sectionId;
+        }
+
+        // --- PRESENTATION LOGIC ---
+        function populateSlides() {
+            const slideContent = [
+                { title: "Welcome to the World of Cells", content: "Today we explore the basic building blocks of all life.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><text x="50" y="55" font-size="10" text-anchor="middle" fill="#f0f0f0" font-weight="bold">Unit 2: Cells</text></svg>`},
+                { title: "What is a Cell?", content: "A cell is the smallest structural and functional unit of an organism. They are the 'building blocks of life'.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><rect x="20" y="20" width="20" height="20" fill="#8b5cf6"/><rect x="40" y="20" width="20" height="20" fill="#3b82f6"/><rect x="20" y="40" width="20" height="20" fill="#10b981"/><rect x="40" y="40" width="20" height="20" fill="#ef4444"/><text x="50" y="80" text-anchor="middle" fill="white" font-size="8">Building Blocks</text></svg>`},
+                { title: "Two Main Types: Animal & Plant Cells", content: "While they share many organelles, plant and animal cells have key differences.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><ellipse cx="30" cy="50" rx="20" ry="25" fill="#3b82f6" /><rect x="60" y="30" width="30" height="40" fill="#22c55e" /><text x="30" y="85" text-anchor="middle" fill="white" font-size="6">Animal</text><text x="75" y="85" text-anchor="middle" fill="white" font-size="6">Plant</text></svg>`},
+                { title: "Animal Cell Anatomy", content: "An overview of a typical animal cell. Note the flexible shape.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><g transform="translate(5,5)"><ellipse cx="45" cy="45" rx="45" ry="35" fill="#3b82f6" stroke="white" stroke-width="1"/><circle cx="45" cy="45" r="10" fill="#8b5cf6"/><ellipse cx="65" cy="30" rx="8" ry="4" fill="#ef4444"/></g></svg>`},
+                { title: "Plant Cell Anatomy", content: "A typical plant cell has a rigid, rectangular shape due to its cell wall.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><g transform="translate(5,5)"><rect x="10" y="10" width="80" height="60" fill="#22c55e" stroke="white" stroke-width="1"/><rect x="12" y="12" width="76" height="56" fill="none" stroke="yellow" stroke-width="0.5"/><circle cx="30" cy="40" r="8" fill="#8b5cf6"/><rect x="50" y="20" width="30" height="15" fill="#a3e635" /></g></svg>`},
+                { title: "The Control Center: Nucleus", content: "Contains the cell's genetic material (DNA) and controls all cell activities. The 'brain' of the cell.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><circle cx="50" cy="50" r="30" fill="#8b5cf6"/><text x="50" y="55" text-anchor="middle" fill="white" font-size="12">DNA</text></svg>`},
+                { title: "The Cell's Interior: Cytoplasm", content: "A jelly-like substance that fills the cell and surrounds the organelles. Many chemical reactions happen here.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><ellipse cx="50" cy="50" rx="40" ry="30" fill="#3b82f6" fill-opacity="0.5"/><circle cx="30" cy="45" r="5" fill="white"/><rect x="60" y="50" width="10" height="10" fill="white"/></svg>`},
+                { title: "Manufacturing & Shipping: ER and Golgi", content: "The Endoplasmic Reticulum (ER) makes proteins and lipids. The Golgi Body packages and ships them.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M10 20 C 20 10, 30 30, 40 20 S 60 10, 70 20" stroke="#3b82f6" stroke-width="3" fill="none"/><path d="M20 70 C 25 60, 30 80, 35 70 S 45 60, 50 70" stroke="#22c55e" stroke-width="3" fill="none"/><text x="10" y="40" fill="white" font-size="6">ER</text><text x="20" y="90" fill="white" font-size="6">Golgi</text></svg>`},
+                { title: "Protein Factories: Ribosomes", content: "Tiny organelles that produce proteins. They can be free in the cytoplasm or attached to the ER.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><circle cx="20" cy="20" r="3" fill="#facc15"/><circle cx="50" cy="30" r="3" fill="#facc15"/><circle cx="80" cy="25" r="3" fill="#facc15"/><circle cx="35" cy="60" r="3" fill="#facc15"/><circle cx="65" cy="70" r="3" fill="#facc15"/></svg>`},
+                { title: "Powerhouse: Mitochondrion", content: "Generates most of the cell's supply of adenosine triphosphate (ATP), used as a source of chemical energy.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><ellipse cx="50" cy="50" rx="30" ry="15" fill="#ef4444"/><path d="M30 50 C 40 45, 60 55, 70 50" stroke="white" fill="none"/></svg>`},
+                { title: "Recycling Center: Lysosome (Animal Cells)", content: "Contain enzymes to break down waste materials, foreign invaders, and old cell parts.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><circle cx="50" cy="50" r="20" fill="#f97316"/><text x="50" y="55" text-anchor="middle" fill="white" font-size="8">Recycle</text></svg>`},
+                { title: "Storage Tank: Vacuole", content: "Stores water, food, and waste. Very large in plant cells, helping them maintain their rigidity.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><rect x="20" y="20" width="60" height="40" fill="#0ea5e9" fill-opacity="0.7"/><text x="50" y="45" text-anchor="middle" fill="white" font-size="10">H₂O</text></svg>`},
+                { title: "Solar Panels: Chloroplast (Plant Cells)", content: "The site of photosynthesis, where light energy is converted into chemical energy (food).", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><ellipse cx="50" cy="50" rx="30" ry="20" fill="#22c55e"/><circle cx="40" cy="50" r="5" fill="#a3e635"/><circle cx="50" cy="50" r="5" fill="#a3e635"/><circle cx="60" cy="50" r="5" fill="#a3e635"/></svg>`},
+                { title: "Gatekeeper: Cell Membrane", content: "A flexible barrier that controls what enters and leaves the cell. Found in both plant and animal cells.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><ellipse cx="50" cy="50" rx="40" ry="30" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="4"/><text x="50" y="55" text-anchor="middle" fill="#ec4899" font-size="8">Gate</text></svg>`},
+                { title: "The Wall: Cell Wall (Plant Cells)", content: "A rigid outer layer made of cellulose that provides structural support and protection to plant cells.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><rect x="10" y="10" width="80" height="80" fill="none" stroke="white" stroke-width="4"/><text x="50" y="55" text-anchor="middle" fill="white" font-size="10">Support</text></svg>`},
+                { title: "Specialized Cells", content: "In multicellular organisms, cells differentiate to perform specific jobs. Their structure is adapted for their function.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="20" cy="50" r="10" fill="red"/><path d="M40 50 L 60 50 L 50 40 L 50 60" stroke="white" fill="none"/><rect x="70" y="40" width="20" height="20" fill="green"/></svg>`},
+                { title: "Examples of Specialized Cells", content: "Nerve cells are long to transmit signals. Red blood cells are disc-shaped to carry oxygen. Root hair cells have a large surface area to absorb water.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M10 20 L 30 50 L 10 80" stroke="#facc15"/><circle cx="50" cy="50" r="10" fill="#ef4444"/><path d="M70 20 V 80 H 90" stroke="#a16207" stroke-width="2" fill="none"/></svg>`},
+                { title: "One or Many? Unicellular vs. Multicellular", content: "Unicellular organisms are made of one cell (e.g., bacteria). Multicellular organisms are made of many cells (e.g., humans).", visual: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="25" cy="50" r="15" fill="#10b981"/><text x="25" y="80" text-anchor="middle" fill="white" font-size="8">One</text><circle cx="65" cy="40" r="5" fill="#3b82f6"/><circle cx="80" cy="45" r="5" fill="#3b82f6"/><circle cx="70" cy="60" r="5" fill="#3b82f6"/><text x="75" y="80" text-anchor="middle" fill="white" font-size="8">Many</text></svg>`},
+                { title: "Levels of Organization", content: "Cells → Tissues → Organs → Organ Systems → Organism. This hierarchy allows for complex functions.", visual: `<svg viewBox="0 0 100 100" class="w-full h-full text-xs text-white" text-anchor="middle"><circle cx="15" cy="50" r="8" fill="#8b5cf6"/><text x="15" y="70">Cell</text><text x="30" y="52">→</text><rect x="35" y="42" width="16" height="16" fill="#3b82f6" /><text x="43" y="70">Tissue</text><text x="56" y="52">→</text><ellipse cx="70" cy="50" rx="10" ry="8" fill="#ef4444" /><text x="70" y="70">Organ</text><text x="85" y="52">→</text><text x="92" y="52" font-size="10">...</text></svg>`},
+                { title: "Conclusion", content: "Cells are the fundamental, complex, and fascinating units of life. Understanding them is key to understanding biology.", visual: `<svg viewBox="0 0 100 100" class="w-2/3 h-2/3 mx-auto"><text x="50" y="55" font-size="12" text-anchor="middle" fill="#a5b4fc" font-weight="bold">The End</text></svg>`},
+            ];
+
+            const container = document.getElementById('slide-container');
+            container.innerHTML = slideContent.map((slide, index) => `
+                <div id="slide-${index}" class="slide p-4 flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <h3 class="text-2xl md:text-4xl font-bold mb-4">${slide.title}</h3>
+                        <p class="text-lg md:text-xl text-gray-300">${slide.content}</p>
+                    </div>
+                    <div class="md:w-1/2 h-64 md:h-full p-4 flex items-center justify-center">
+                        ${slide.visual}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) {
+                currentSlide = 19; // Loop to last slide
+            } else if (currentSlide > 19) {
+                currentSlide = 0; // Loop to first slide
+            }
+            showSlide(currentSlide);
+        }
+
+        function showSlide(index) {
+            document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+            document.getElementById(`slide-${index}`).classList.add('active');
+            document.getElementById('slide-counter').textContent = `Slide ${index + 1} / 20`;
+        }
+        
+        // --- QUIZ LOGIC ---
+        function populateQuiz() {
+            const quizContent = [
+                // Q1-5: Knowledge/Fact Checking
+                { type: 'mcq', q: "Which organelle is known as the 'powerhouse' of the cell?", o: ["Nucleus", "Ribosome", "Mitochondrion", "Chloroplast"], a: "Mitochondrion" },
+                { type: 'mcq', q: "What is the main function of the cell wall in plant cells?", o: ["To control what enters and leaves", "To provide structural support", "To produce energy", "To store water"], a: "To provide structural support" },
+                { type: 'mcq', q: "Which of these is found in animal cells but NOT in plant cells?", o: ["Cell membrane", "Lysosome", "Vacuole", "Cytoplasm"], a: "Lysosome" },
+                { type: 'mcq', q: "Where does photosynthesis occur in a plant cell?", o: ["Mitochondrion", "Nucleus", "Ribosome", "Chloroplast"], a: "Chloroplast" },
+                { type: 'mcq', q: "What is the jelly-like substance that fills the cell?", o: ["Nucleus", "Cytoplasm", "Vacuole", "Cell membrane"], a: "Cytoplasm" },
+
+                // Q6-10: True/False
+                { type: 'tf', q: "Both plant and animal cells have a cell wall.", a: false },
+                { type: 'tf', q: "The nucleus contains the cell's genetic material (DNA).", a: true },
+                { type: 'tf', q: "Ribosomes are responsible for making lipids.", a: false },
+                { type: 'tf', q: "Red blood cells in humans have no nucleus.", a: true },
+                { type: 'tf', q: "Amoeba is an example of a multicellular organism.", a: false },
+
+                // Q11-15: Matching
+                { type: 'match', q: "Match the organelle to its function.", items: { "Golgi Body": "Packages and ships", "Ribosome": "Produces proteins", "Smooth ER": "Makes lipids", "Lysosome": "Digests waste" } },
+                { type: 'match', q: "Match the specialized cell to its primary role.", items: { "Nerve Cell": "Transmits signals", "Palisade Cell": "Photosynthesis", "Root Hair Cell": "Absorbs water", "Sperm Cell": "Fertilization" } },
+                { type: 'match', q: "Match the level of organization to its description.", items: { "Tissue": "Group of similar cells", "Organ": "Group of different tissues", "Organ System": "Group of organs", "Organism": "A complete living being" } },
+                { type: 'match', q: "Match the cell part to the type of cell.", items: { "Chloroplast": "Plant Only", "Cell Wall": "Plant Only", "Lysosome": "Animal Only", "Mitochondrion": "Both" } },
+                { type: 'match', q: "Match the term to its definition.", items: { "Unicellular": "Made of one cell", "Multicellular": "Made of many cells", "Cytoplasm": "Jelly-like interior", "Nucleus": "Control center" } },
+
+                // Q16-20: Analytical/Contextual
+                { type: 'mcq', q: "A cell from a leaf is likely to have many of which organelle?", o: ["Lysosomes", "Mitochondria", "Chloroplasts", "Flagella"], a: "Chloroplasts" },
+                { type: 'mcq', q: "If a cell's mitochondria were destroyed, what would be the most immediate consequence?", o: ["It could not reproduce", "It would lose its shape", "It would run out of energy", "It could not make proteins"], a: "It would run out of energy" },
+                { type: 'mcq', q: "A scientist observes a cell with a rigid outer layer and large central vacuole. This cell is most likely from a(n)...", o: ["Animal", "Bacterium", "Fungus", "Plant"], a: "Plant" },
+                { type: 'mcq', q: "Muscle cells require a lot of energy to contract. Which organelle would you expect to be abundant in muscle cells?", o: ["Golgi Body", "Mitochondria", "Vacuoles", "Ribosomes"], a: "Mitochondria" },
+                { type: 'mcq', q: "What is the correct order of organization from simplest to most complex?", o: ["Organism, Organ System, Organ, Tissue, Cell", "Cell, Tissue, Organ, Organ System, Organism", "Cell, Organ, Tissue, Organism, Organ System", "Tissue, Cell, Organ, Organism, Organ System"], a: "Cell, Tissue, Organ, Organ System, Organism" }
+            ];
+            
+            quizData.push(...quizContent);
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, index) => {
+                if (item.type === 'mcq' || item.type === 'tf') {
+                    const options = item.type === 'tf' ? ['True', 'False'] : item.o;
+                    return `
+                        <div class="bg-black/20 p-4 rounded-lg mb-4">
+                            <p class="font-bold mb-2">${index + 1}. ${item.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                ${options.map(opt => `
+                                    <button class="quiz-option p-3 text-left border-2 border-transparent rounded-lg bg-gray-700" onclick="selectAnswer(${index}, '${opt}')">
+                                        ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (item.type === 'match') {
+                    const terms = Object.keys(item.items);
+                    const definitions = Object.values(item.items).sort(() => Math.random() - 0.5); // Shuffle definitions
+                    return `
+                        <div class="bg-black/20 p-4 rounded-lg mb-4">
+                            <p class="font-bold mb-2">${index + 1}. ${item.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>${terms.map((term, i) => `
+                                    <div class="flex items-center mb-2">
+                                        <span class="w-2/5">${term}</span>
+                                        <select class="w-3/5 bg-gray-700 rounded p-1" onchange="selectMatch(${index}, ${i}, this.value)">
+                                            <option value="">Select...</option>
+                                            ${definitions.map(def => `<option value="${def}">${def}</option>`).join('')}
+                                        </select>
+                                    </div>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+        
+        function selectAnswer(questionIndex, answer) {
+            userQuizAnswers[questionIndex] = answer;
+            const options = document.querySelectorAll(`#quiz-container > div:nth-child(${questionIndex + 1}) .quiz-option`);
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.textContent.trim() === answer) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function selectMatch(questionIndex, termIndex, definition) {
+            if (!userQuizAnswers[questionIndex]) userQuizAnswers[questionIndex] = {};
+            userQuizAnswers[questionIndex][termIndex] = definition;
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            quizData.forEach((item, index) => {
+                const options = document.querySelectorAll(`#quiz-container > div:nth-child(${index + 1}) .quiz-option`);
+                if (item.type === 'mcq' || item.type === 'tf') {
+                    const userAnswer = userQuizAnswers[index];
+                    const correctAnswer = item.type === 'tf' ? (item.a ? 'True' : 'False') : item.a;
+                    options.forEach(opt => {
+                        const optText = opt.textContent.trim();
+                        if (optText === correctAnswer) {
+                            opt.classList.add('correct');
+                        } else if (opt.classList.contains('selected')) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                    }
+                } else if (item.type === 'match') {
+                    const terms = Object.keys(item.items);
+                    let correctMatches = 0;
+                    terms.forEach((term, i) => {
+                        const correctAnswer = item.items[term];
+                        const userAnswer = userQuizAnswers[index] ? userQuizAnswers[index][i] : undefined;
+                        if (userAnswer === correctAnswer) {
+                            correctMatches++;
+                        }
+                    });
+                    if (correctMatches === terms.length) {
+                        score++;
+                    }
+                }
+            });
+            const totalQuestions = quizData.length;
+            document.getElementById('quiz-result').innerHTML = `Your Score: ${score} / ${totalQuestions} (${Math.round((score/totalQuestions)*100)}%)`;
+        }
+
+        // --- OPEN-ENDED QUESTIONS LOGIC ---
+        function populateOpenEnded() {
+            const questions = [
+                "Explain the main differences between a plant cell and an animal cell. Why are these differences important for the organism?",
+                "Describe the journey of a protein from its creation by a ribosome to its export from the cell.",
+                "Why is the cell membrane described as 'selectively permeable'? Give an example of its importance.",
+                "If a plant is not watered, it wilts. Explain this phenomenon at the cellular level, mentioning the relevant organelles.",
+                "How does the structure of a nerve cell relate to its function of transmitting messages over long distances?",
+                "What would happen to a multicellular organism if its cells lost the ability to specialize?",
+                "Compare and contrast mitochondria and chloroplasts in terms of their structure and function.",
+                "Why don't animal cells need a cell wall like plant cells do?",
+                "Explain the hierarchy of organization in your own body, starting from a single muscle cell.",
+                "H.O.T.S.: Can a cell survive without its nucleus? Explain your reasoning in detail."
+            ];
+            openEndedData.push(...questions);
+            const container = document.getElementById('open-ended-container');
+            container.innerHTML = questions.map((q, index) => `
+                <div class="bg-black/20 p-4 rounded-lg">
+                    <p class="font-bold mb-2">${index + 1}. ${q}</p>
+                    <textarea oninput="saveOpenEnded(${index}, this.value)" class="w-full h-24 bg-gray-900/50 border border-gray-600 rounded-lg p-2 focus:ring-2 focus:ring-teal-500 focus:outline-none" placeholder="Type your answer here..."></textarea>
+                </div>
+            `).join('');
+        }
+
+        function saveOpenEnded(index, value) {
+            userOpenEndedAnswers[index] = value;
+        }
+
+        // --- SIMULATION LOGIC ---
+        function populateOrganelles() {
+            const bin = document.getElementById('organelle-bin');
+            bin.innerHTML += organellesData.map(org => `
+                <div id="drag-${org.id}" draggable="true" class="p-2 mb-2 bg-gray-700 rounded-lg cursor-grab flex items-center gap-2">
+                    <div style="width: 20px; height: 20px; background-color: ${org.color}; border-radius: ${org.shape === 'circle' || org.shape === 'small-circle' ? '50%' : '5px'};"></div>
+                    <span>${org.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function setupDragAndDrop() {
+            const draggables = document.querySelectorAll('[draggable="true"]');
+            const dropZone = document.getElementById('animal-cell-drop-zone');
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', e.target.id);
+                    e.target.style.opacity = '0.5';
+                });
+                draggable.addEventListener('dragend', (e) => {
+                    e.target.style.opacity = '1';
+                });
+            });
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('active');
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('active');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('active');
+                const id = e.dataTransfer.getData('text');
+                const draggableElement = document.getElementById(id);
+                const organelleId = id.split('-')[1];
+                const organelleData = organellesData.find(o => o.id === organelleId);
+                
+                // Create a visual representation inside the cell
+                const newOrganelle = document.createElement('div');
+                newOrganelle.style.position = 'absolute';
+                newOrganelle.style.width = '30px';
+                newOrganelle.style.height = '30px';
+                newOrganelle.style.backgroundColor = organelleData.color;
+                newOrganelle.style.borderRadius = organelleData.shape === 'circle' ? '50%' : '10px';
+                newOrganelle.style.opacity = '0.8';
+                newOrganelle.style.left = `${Math.random() * 80}%`;
+                newOrganelle.style.top = `${Math.random() * 80}%`;
+                newOrganelle.title = organelleData.name;
+                dropZone.appendChild(newOrganelle);
+
+                draggableElement.style.display = 'none'; // Hide from bin
+                document.getElementById('simulation-feedback').textContent = `Added ${organelleData.name}!`;
+                setTimeout(() => document.getElementById('simulation-feedback').textContent = '', 2000);
+            });
+        }
+
+        // --- REPORTING LOGIC ---
+        function downloadReport() {
+            const studentName = document.getElementById('studentName').value || 'N/A';
+            const studentNumber = document.getElementById('studentNumber').value || 'N/A';
+            const studentGrade = document.getElementById('studentGrade').value || 'N/A';
+
+            let quizScore = 0;
+            quizData.forEach((item, index) => {
+                 if (item.type === 'mcq' || item.type === 'tf') {
+                    const userAnswer = userQuizAnswers[index];
+                    const correctAnswer = item.type === 'tf' ? (item.a ? 'True' : 'False') : item.a;
+                    if (userAnswer === correctAnswer) score++;
+                } else if (item.type === 'match') {
+                    const terms = Object.keys(item.items);
+                    let correctMatches = 0;
+                    terms.forEach((term, i) => {
+                        if (userQuizAnswers[index] && item.items[term] === userQuizAnswers[index][i]) {
+                           correctMatches++;
+                        }
+                    });
+                    if (correctMatches === terms.length) score++;
+                }
+            });
+
+            let reportContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Grading Report</title></head>
+                <body>
+                    <h1>Grading Report: Unit 2 - Cells</h1>
+                    <h2>Student Information</h2>
+                    <table border="1" style="width:100%; border-collapse: collapse;">
+                        <tr><td style="padding: 8px;"><b>Student Name</b></td><td style="padding: 8px;">${studentName}</td></tr>
+                        <tr><td style="padding: 8px;"><b>Student Number</b></td><td style="padding: 8px;">${studentNumber}</td></tr>
+                        <tr><td style="padding: 8px;"><b>Grade</b></td><td style="padding: 8px;">${studentGrade}</td></tr>
+                    </table>
+                    
+                    <h2>Pop Quiz Results</h2>
+                    <p><b>Final Score: ${quizScore} / ${quizData.length}</b></p>
+                    <table border="1" style="width:100%; border-collapse: collapse;">
+                        <tr><th style="padding: 8px;">Question</th><th style="padding: 8px;">Your Answer</th><th style="padding: 8px;">Correct Answer</th></tr>
+                        ${quizData.map((q, i) => `
+                            <tr>
+                                <td style="padding: 8px;">${q.q}</td>
+                                <td style="padding: 8px;">${JSON.stringify(userQuizAnswers[i] || 'No Answer')}</td>
+                                <td style="padding: 8px;">${q.type === 'tf' ? (q.a ? 'True':'False') : (q.type === 'mcq' ? q.a : JSON.stringify(q.items))}</td>
+                            </tr>`).join('')}
+                    </table>
+
+                    <h2>Open-Ended Questions</h2>
+                    <table border="1" style="width:100%; border-collapse: collapse;">
+                         ${openEndedData.map((q, i) => `
+                            <tr>
+                                <td style="padding: 8px;"><b>${i+1}. ${q}</b></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px;">${userOpenEndedAnswers[i] || 'No Answer'}</td>
+                            </tr>`).join('')}
+                    </table>
+                </body>
+                </html>`;
+
+            const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(reportContent);
+            const fileDownload = document.createElement("a");
+            document.body.appendChild(fileDownload);
+            fileDownload.href = source;
+            fileDownload.download = `Cell_Unit_Report_${studentName.replace(/ /g, '_')}.doc`;
+            fileDownload.click();
+            document.body.removeChild(fileDownload);
+        }
+    </script>
+</body>
+</html>
